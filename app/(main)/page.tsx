@@ -121,6 +121,11 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <p className="mt-6">
+          <Link href="/portfolio" className="link-copper font-medium">
+            View full portfolio <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </Section>
 
       {/* 04 / Engagement */}

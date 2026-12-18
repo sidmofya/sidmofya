@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kwazuri",
     "/speaking",
     "/now",
+    "/portfolio",
     "/about",
     "/contact",
     "/privacy",
