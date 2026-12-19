@@ -6,6 +6,8 @@ export const siteConfig = {
   url: "https://sidmofya.com",
   motif54Url: "https://motif54.com",
   copperCloudUrl: "https://coppercloud.ai",
+  jegoUrl: "https://jegopods.com",
+  expeditionaryUrl: "https://www.expeditionary.ai",
   aiResearchUrl: "https://ai.sidmofya.com",
   copperResearchUrl: "https://ai.sidmofya.com/copper",
   partnerRoomUrl: "https://partnerroom.sidmofya.com",

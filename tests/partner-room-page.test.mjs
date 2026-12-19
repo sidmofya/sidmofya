@@ -401,6 +401,7 @@ test("serves every public route through the main route group", async () => {
     "/contact",
     "/kwazuri",
     "/patterncognition",
+    "/portfolio",
     "/privacy",
     "/speaking",
   ]) {
@@ -409,6 +410,33 @@ test("serves every public route through the main route group", async () => {
     assert.equal(response.status, 200, `${route} should render successfully`);
     assert.match(html, />Sid Mofya</, `${route} should retain the main-site navigation`);
   }
+});
+
+test("renders the portfolio with its roles, metadata and verbatim venture paragraph", async () => {
+  const response = await fetch(`${baseUrl}/portfolio`);
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /<title>Portfolio \| Sid Mofya<\/title>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/sidmofya\.com\/portfolio"\/>/);
+  assert.equal(html.match(/<h1[\s>]/g)?.length, 1, "the page has one H1");
+
+  for (const heading of ["Building", "Venture Capital", "Advising", "Boards &amp; Institutions", "Current", "Previously", "Working together"]) {
+    assert.match(html, new RegExp(`<h[23][^>]*>${heading}</h[23]>`), `${heading} heading`);
+  }
+
+  assert.match(
+    html,
+    /I hold economic interests in venture capital funds across the Americas, Europe, Africa, the Middle East and Asia Pacific, through a combination of personal investments and my former role as Executive Director of the Draper Venture Network\./,
+  );
+  assert.match(html, /Co-founder &amp; Interim CFO/);
+  assert.match(html, /href="\/contact"[^>]*>Get in touch</);
+  assert.doesNotMatch(html, /Direct Investments/);
+});
+
+test("links the homepage venture section to the full portfolio", async () => {
+  const html = await (await fetch(baseUrl)).text();
+  assert.match(html, /href="\/portfolio"[^>]*>View full portfolio/);
 });
 
 test("permanently redirects the retired services architecture", async () => {
